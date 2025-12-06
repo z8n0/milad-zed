@@ -1,8 +1,9 @@
 require('dotenv').config({ quiet: true });
 
-const { Client, GatewayIntentBits, Collection, } = require('discord.js');
-const { Aparat } = require('aparat.js');
-const aparat = new Aparat();
+
+const { Client, GatewayIntentBits, Collection, EmbedBuilder } = require('discord.js');
+const { Aparat } = require("aparat.js");
+
 
 const fs = require('fs');
 const path = require("path");
@@ -56,4 +57,59 @@ client.once('clientReady', (client) => {
         }]
     });
 });
+
+
+// aparat.js
+const aparat = new Aparat();
+const username = client.config.aparatUsername; // یوزرنیم آپارات
+const CHANNEL_ID = client.config.channelId; // آیدی کانال دیسکورد که پیام بفرسته
+
+async function checkLive() {
+    try {
+        // شروع مانیتور وضعیت استریم
+        aparat.events.startStreamCheck(username);
+
+        aparat.events.once("live_start", async (stream) => {
+            console.log("✅ LIVE STARTED!");
+            console.log("Stream URL:", stream.url);
+
+            // ساخت Embed
+            const embed = new EmbedBuilder()
+                .setTitle("🔴 LIVE ON AIR! ")
+                .setDescription("عمو میلاد اومده لایوووو")
+                .addFields(
+                    { name: "عنوان لایو:", value: stream.title || "بدون عنوان" },
+                    { name: "تعداد بازدید:", value: `${stream.viewers || "نامشخص"}` }
+                )
+                .setURL(stream.url)
+                .setImage(stream.cover)
+                .setColor("#ff0000")
+                .setTimestamp()
+                .setFooter({ text: "آپارات Live Alert" });
+
+            // ارسال Embed به کانال دیسکورد با منشن @everyone
+            const channel = client.channels.cache.get(CHANNEL_ID);
+            if (channel) {
+                channel.send({
+                    content: "@everyone",
+                    embeds: [embed]
+                });
+            }
+
+            // توقف مانیتور فقط بعد از ارسال پیام
+            aparat.events.stopStreamCheck(username);
+        });
+
+        aparat.events.once("live_end", (stream) => {
+            console.log("⛔ LIVE ENDED");
+            aparat.events.stopStreamCheck(username);
+        });
+
+    } catch (err) {
+        console.error("خطا در چک لایو:", err);
+    }
+}
+
+checkLive();
+
 

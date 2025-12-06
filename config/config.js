@@ -3,9 +3,8 @@ require('dotenv/config');
 module.exports = {
     token: process.env.TOKEN,
     clientId: process.env.CLIENT_ID,
-    Notification: process.env.NOTIFICATION_CHANNEL_ID,
-    aparatuser: process.env.APARAT_USER,
-    timecheck: process.env.CHECK_INTERVAL,
+    channelId: process.env.NOTIFICATION_CHANNEL_ID,
+    aparatUsername: process.env.APARAT_USER,
     status: 'idle',
     // idle online
     statusText: "miantenance",
