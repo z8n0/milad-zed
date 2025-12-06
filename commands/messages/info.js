@@ -29,7 +29,7 @@ module.exports = [
                 .setTitle("درباره من")
                 .addFields({    name: 'اسم:', value: 'میلاد زارع' })
                 .addFields({    name: "سن:", value: '۲۵' })
-                .addFields({    name: "ملقب:", value: 'عمو میلاد' })
+                .addFields({    name: "ملقب به:", value: 'عمو میلاد' })
                 .setTimestamp();
 
             await message.reply({ embeds: [embed] });

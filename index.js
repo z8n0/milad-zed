@@ -81,7 +81,7 @@ async function checkLive() {
                     { name: "تعداد بازدید:", value: `${stream.viewers || "نامشخص"}` }
                 )
                 .setURL(stream.url)
-                .setImage(stream.cover)
+                .setImage("https://static.cdn.asset.aparat.com/profile-cover/2094741-2858.jpg")
                 .setColor("#ff0000")
                 .setTimestamp()
                 .setFooter({ text: "آپارات Live Alert" });
