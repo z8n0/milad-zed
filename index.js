@@ -43,11 +43,11 @@ process.on("uncaughtException", (err, origin) => {
     console.error(err, origin);
 });
 
-// Use 'clientReady' to avoid deprecation warning in newer discord.js versions
+
 client.once('clientReady', (client) => {
     client.logger.success(`Logged in as ${client.user.tag}`);
 
-    // Set bot presence (status + activity). Ensure activity name is a string.
+    
 
     client.user.setPresence({
         status: client.config.status,
@@ -59,21 +59,20 @@ client.once('clientReady', (client) => {
 });
 
 
-// aparat.js
-const aparat = new Aparat();
-const username = client.config.aparatUsername; // یوزرنیم آپارات
-const CHANNEL_ID = client.config.channelId; // آیدی کانال دیسکورد که پیام بفرسته
 
+const aparat = new Aparat();
+const username = client.config.aparatUsername;
+const CHANNEL_ID = client.config.channelId; 
 async function checkLive() {
     try {
-        // شروع مانیتور وضعیت استریم
+     
         aparat.events.startStreamCheck(username);
 
         aparat.events.once("live_start", async (stream) => {
             console.log("✅ LIVE STARTED!");
             console.log("Stream URL:", stream.url);
 
-            // ساخت Embed
+          
             const embed = new EmbedBuilder()
                 .setTitle("🔴 LIVE ON AIR! ")
                 .setDescription("عمو میلاد اومده لایوووو")
@@ -87,7 +86,7 @@ async function checkLive() {
                 .setTimestamp()
                 .setFooter({ text: "آپارات Live Alert" });
 
-            // ارسال Embed به کانال دیسکورد با منشن @everyone
+           
             const channel = client.channels.cache.get(CHANNEL_ID);
             if (channel) {
                 channel.send({
@@ -96,7 +95,7 @@ async function checkLive() {
                 });
             }
 
-            // توقف مانیتور فقط بعد از ارسال پیام
+          
             aparat.events.stopStreamCheck(username);
         });
 

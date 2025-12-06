@@ -27,7 +27,9 @@ module.exports = [
             const embed = new EmbedBuilder()
                 .setColor('#1ABC9C')
                 .setTitle("درباره من")
-                .addFields({    name: 'blank', value: 'blank' })
+                .addFields({    name: 'اسم:', value: 'میلاد زارع' })
+                .addFields({    name: "سن:", value: '۲۵' })
+                addFields({    name: "ملقب:", value: 'عمو میلاد' })
                 .setTimestamp();
 
             await message.reply({ embeds: [embed] });
