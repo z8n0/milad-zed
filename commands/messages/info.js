@@ -8,7 +8,7 @@ module.exports = [
             const embed = new EmbedBuilder()
                 .setColor('#57F287')
                 .setTitle('help command')
-                .setDescription(' لیست کانمد های موجود:')
+                .setDescription(' لیست کامند های موجود:')
                 .addFields(
                     { name: '!info', value: 'میتونید در مورد من توضیحات ببنید' },
                     { name: '!donate', value: 'میتونید از من حمایت کنید' },
