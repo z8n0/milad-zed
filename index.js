@@ -1,7 +1,8 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
-const {Client, GatewayIntentBits, Collection, } = require('discord.js');
+const { Client, GatewayIntentBits, Collection, } = require('discord.js');
 const { Aparat } = require('aparat.js');
+const aparat = new Aparat();
 
 const fs = require('fs');
 const path = require("path");
@@ -42,78 +43,17 @@ process.on("uncaughtException", (err, origin) => {
 });
 
 // Use 'clientReady' to avoid deprecation warning in newer discord.js versions
-client.once('ready', (client) => {
+client.once('clientReady', (client) => {
     client.logger.success(`Logged in as ${client.user.tag}`);
 
     // Set bot presence (status + activity). Ensure activity name is a string.
-   
-       client.user.setPresence({
+
+    client.user.setPresence({
         status: client.config.status,
         activities: [{
             name: client.config.statusText,
-            type: 0 
-       }]
-    });  
- });
-    
-const aparat = new Aparat();
-
-
-let liveStreams = [];
-
-
-aparat.events.on('live_start', async (streamer) => {
-    console.log(`🎥 ${streamer.username} آنلاین شد!`);
-    
-    
-    if (liveStreams.includes(streamer.username)) return;
-    liveStreams.push(streamer.username);
-    
-    
-    await sendNotification(streamer);
-    
-    
-    aparat.events.stopStreamCheck(streamer.username);
+            type: 0
+        }]
+    });
 });
 
-
-aparat.events.on('live_end', (username) => {
-    console.log(`⏹️ استریم ${username} پایان یافت`);
-    
-    
-    liveStreams = liveStreams.filter(u => u !== username);
-    
-    
-    setTimeout(() => {
-        aparat.events.startStreamCheck(username);
-    }, 30000);
-});
-
-
-async function sendNotification(streamer) {
-    try {
-        const channel = await client.channels.fetch(channel_ID );
-        
-        const embed = new EmbedBuilder()
-            .setColor('#00FF00')
-            .setTitle(`🎥 ${streamer.username} در حال استریم است!`)
-            .setURL(streamer.url)
-            .setDescription(streamer.title || 'بدون عنوان')
-            .addFields(
-                { name: '👤 کاربر', value: streamer.username, inline: true },
-                { name: '👥 بینندگان', value: streamer.viewers?.toString() || '0', inline: true }
-            )
-            .setTimestamp()
-            .setFooter({ text: 'آپارات استریم' });
-        
-        await channel.send({
-            content: `@everyone **${streamer.username}** آنلاین شد! 🎬`,
-            embeds: [embed]
-        });
-        
-        console.log(`✅ نوتیفیکیشن ارسال شد برای ${streamer.username}`);
-        
-    } catch (error) {
-        console.error('خطا در ارسال نوتیفیکیشن:', error);
-    }
-}

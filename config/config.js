@@ -8,6 +8,7 @@ module.exports = {
     timecheck: process.env.CHECK_INTERVAL,
     status: 'idle',
     // idle online
-    statusText: 'با من همراه باشید!',
-    prefix: '!'
+    statusText: "miantenance",
+    prefix: '!',
+
 }
