@@ -1,0 +1,7 @@
+
+TOKEN=''
+CLIENT_ID=""
+STATUS="idle"
+STATUS_TEXT="maintance"
+PREFIX="!"
+SERVER_IP="play.sculkmc.ir"
